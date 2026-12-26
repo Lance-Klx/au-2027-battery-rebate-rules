@@ -1,0 +1,30 @@
+{
+  "name": "au-2027-battery-rebate-rules",
+  "version": "1.0.0",
+  "description": "Open, deterministic dataset and reference calculator for Australia's 2027 Cheaper Home Batteries Program (SRES) federal STC step-downs and 8-state compliance certificates.",
+  "type": "module",
+  "main": "./src/calculate.mjs",
+  "exports": {
+    ".": "./src/calculate.mjs",
+    "./data": "./data/2027-stc-schedule.json"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "australia",
+    "solar-battery",
+    "stc",
+    "sres",
+    "clean-energy-regulator",
+    "cheaper-home-batteries",
+    "rebate-calculator",
+    "open-data"
+  ],
+  "homepage": "https://www.solarcostiq.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lance-Klx/au-2027-battery-rebate-rules.git"
+  },
+  "license": "MIT"
+}

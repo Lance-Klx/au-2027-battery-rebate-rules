@@ -1,0 +1,267 @@
+{
+  "rulesVersion": "2026-12-11-v1",
+  "lastUpdated": "2026-12-26",
+  "source": "https://www.solarcostiq.com/methodology",
+  "disclaimer": "General informational reference modelled on the 11 December 2026 Cheaper Home Batteries Program announcement (subject to final regulations). Verify final STC eligibility with a CEC/SAA-accredited installer.",
+  "stcConfig": {
+    "defaultNetPriceAud": 38,
+    "clearingHouseCapAud": 40,
+    "typicalFairPassThroughRangeAud": [36, 38.5],
+    "minEligibleUsableKwh": 5.0
+  },
+  "periods": [
+    {
+      "id": "2026_dec",
+      "label": "Dec 2026 (Pre-Step-Down)",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31",
+      "baseFactor": 5.7,
+      "hardCapKwh": 50,
+      "isIndicative": false,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 28, "weight": 0.6 },
+        { "fromKwh": 28, "toKwh": 50, "weight": 0.15 }
+      ]
+    },
+    {
+      "id": "2027_jan_feb",
+      "label": "1 Jan - 28 Feb 2027",
+      "startDate": "2027-01-01",
+      "endDate": "2027-02-28",
+      "baseFactor": 5.7,
+      "hardCapKwh": 50,
+      "isIndicative": false,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 28, "weight": 0.6 },
+        { "fromKwh": 28, "toKwh": 50, "weight": 0.15 }
+      ]
+    },
+    {
+      "id": "2027_mar",
+      "label": "1 Mar - 31 Mar 2027",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-31",
+      "baseFactor": 5.7,
+      "hardCapKwh": 50,
+      "isIndicative": false,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 28, "weight": 0.3 },
+        { "fromKwh": 28, "toKwh": 50, "weight": 0.15 }
+      ]
+    },
+    {
+      "id": "2027_q2",
+      "label": "1 Apr - 30 Jun 2027 (Q2)",
+      "startDate": "2027-04-01",
+      "endDate": "2027-06-30",
+      "baseFactor": 5.0,
+      "hardCapKwh": 25,
+      "isIndicative": false,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2027_q3",
+      "label": "1 Jul - 30 Sep 2027 (Q3)",
+      "startDate": "2027-07-01",
+      "endDate": "2027-09-30",
+      "baseFactor": 4.4,
+      "hardCapKwh": 25,
+      "isIndicative": false,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2027_q4",
+      "label": "1 Oct - 31 Dec 2027 (Q4)",
+      "startDate": "2027-10-01",
+      "endDate": "2027-12-31",
+      "baseFactor": 3.9,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2028_q1",
+      "label": "1 Jan - 31 Mar 2028 (Q1)",
+      "startDate": "2028-01-01",
+      "endDate": "2028-03-31",
+      "baseFactor": 3.5,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2028_q2",
+      "label": "1 Apr - 30 Jun 2028 (Q2)",
+      "startDate": "2028-04-01",
+      "endDate": "2028-06-30",
+      "baseFactor": 3.1,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2028_q3",
+      "label": "1 Jul - 30 Sep 2028 (Q3)",
+      "startDate": "2028-07-01",
+      "endDate": "2028-09-30",
+      "baseFactor": 2.7,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2028_q4",
+      "label": "1 Oct - 31 Dec 2028 (Q4)",
+      "startDate": "2028-10-01",
+      "endDate": "2028-12-31",
+      "baseFactor": 2.3,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2029_q1",
+      "label": "1 Jan - 31 Mar 2029 (Q1)",
+      "startDate": "2029-01-01",
+      "endDate": "2029-03-31",
+      "baseFactor": 1.9,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2029_q2",
+      "label": "1 Apr - 30 Jun 2029 (Q2)",
+      "startDate": "2029-04-01",
+      "endDate": "2029-06-30",
+      "baseFactor": 1.5,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2029_q3",
+      "label": "1 Jul - 30 Sep 2029 (Q3)",
+      "startDate": "2029-07-01",
+      "endDate": "2029-09-30",
+      "baseFactor": 1.1,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2029_q4",
+      "label": "1 Oct - 31 Dec 2029 (Q4)",
+      "startDate": "2029-10-01",
+      "endDate": "2029-12-31",
+      "baseFactor": 0.7,
+      "hardCapKwh": 25,
+      "isIndicative": true,
+      "tiers": [
+        { "fromKwh": 0, "toKwh": 14, "weight": 1.0 },
+        { "fromKwh": 14, "toKwh": 25, "weight": 0.3 }
+      ]
+    },
+    {
+      "id": "2030_closed",
+      "label": "From 1 Jan 2030 (Closed)",
+      "startDate": "2030-01-01",
+      "endDate": "2099-12-31",
+      "baseFactor": 0,
+      "hardCapKwh": 0,
+      "isIndicative": false,
+      "tiers": []
+    }
+  ],
+  "stateComplianceCertificates": [
+    {
+      "code": "NSW",
+      "name": "New South Wales",
+      "shortCode": "CCEW",
+      "certificateName": "Certificate of Compliance for Electrical Work",
+      "notes": "Two-way Sun Tax (~1.23 c/kWh above ~6.8 kWh/day free export window on Ausgrid)."
+    },
+    {
+      "code": "VIC",
+      "name": "Victoria",
+      "shortCode": "COES",
+      "certificateName": "Certificate of Electrical Safety",
+      "notes": "Prescribed works require independent electrical inspection sign-off; regulated ESC minimum FiT abolished (floor 0 c/kWh)."
+    },
+    {
+      "code": "QLD",
+      "name": "Queensland",
+      "shortCode": "CTC",
+      "certificateName": "Certificate of Testing and Compliance",
+      "notes": "Check Energex/Ergon dynamic export limits before oversizing hybrid inverters."
+    },
+    {
+      "code": "WA",
+      "name": "Western Australia",
+      "shortCode": "ESC",
+      "certificateName": "Electrical Safety Certificate",
+      "notes": "Stackable with WA Residential Battery Scheme (up to A$1,300 Synergy / A$3,800 Horizon Power) if enrolling in an approved VPP."
+    },
+    {
+      "code": "SA",
+      "name": "South Australia",
+      "shortCode": "eCoC",
+      "certificateName": "Electronic Certificate of Compliance",
+      "notes": "SA Power Networks flexible exports + high evening peak retail tariffs."
+    },
+    {
+      "code": "TAS",
+      "name": "Tasmania",
+      "shortCode": "CEC",
+      "certificateName": "Certificate of Electrical Compliance",
+      "notes": "TasNetworks time-of-use tariffs reward winter evening load shifting."
+    },
+    {
+      "code": "ACT",
+      "name": "Australian Capital Territory",
+      "shortCode": "CES",
+      "certificateName": "Certificate of Electrical Safety",
+      "notes": "Check eligibility for ACT Sustainable Household Scheme low-interest finance."
+    },
+    {
+      "code": "NT",
+      "name": "Northern Territory",
+      "shortCode": "CoC",
+      "certificateName": "Certificate of Compliance",
+      "notes": "NT Home and Business Battery Scheme (HBBS) closed after reaching its A$6M cap."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Australia 2027 Home Battery Rebate Rules (Cheaper Home Batteries Program / SRES)"
+message: "If you use this dataset or calculation schedule in articles, calculators, or research, please cite it using these metadata."
+type: dataset
+authors:
+  - name: "SolarCostIQ"
+    website: "https://www.solarcostiq.com"
+repository-code: "https://github.com/Lance-Klx/au-2027-battery-rebate-rules"
+url: "https://www.solarcostiq.com/methodology"
+license: MIT
+version: "2026-12-11-v1"
+date-released: "2026-12-26"
+keywords:
+  - australia
+  - home-battery
+  - solar-rebate
+  - sres
+  - clean-energy-regulator
