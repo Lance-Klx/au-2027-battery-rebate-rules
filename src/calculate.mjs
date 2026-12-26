@@ -3,6 +3,13 @@ import { readFileSync } from 'node:fs';
 const scheduleUrl = new URL('../data/2027-stc-schedule.json', import.meta.url);
 export const SCHEDULE = JSON.parse(readFileSync(scheduleUrl, 'utf8'));
 
+export function clampStcPrice(stcPriceAudInput) {
+  const { defaultNetPriceAud, minPriceAud, maxPriceAud } = SCHEDULE.stcConfig;
+  const num = Number(stcPriceAudInput);
+  if (!Number.isFinite(num)) return defaultNetPriceAud;
+  return Math.min(maxPriceAud, Math.max(minPriceAud, num));
+}
+
 function normaliseIsoDate(dateOrMonth) {
   const trimmed = String(dateOrMonth ?? '').trim();
   if (/^\d{4}-\d{2}$/.test(trimmed)) return `${trimmed}-15`;
@@ -29,9 +36,11 @@ export function getPeriodById(periodId) {
 export function calculateFederalRebateForPeriod(
   usableKwhInput,
   period,
-  stcPriceAud = SCHEDULE.stcConfig.defaultNetPriceAud,
+  stcPriceAudInput = SCHEDULE.stcConfig.defaultNetPriceAud,
 ) {
-  const usableKwh = Number.isFinite(usableKwhInput) ? Math.max(0, usableKwhInput) : 0;
+  const stcPriceAud = clampStcPrice(stcPriceAudInput);
+  const parsedKwh = Number(usableKwhInput);
+  const usableKwh = Number.isFinite(parsedKwh) ? Math.max(0, parsedKwh) : 0;
   const minKwh = SCHEDULE.stcConfig.minEligibleUsableKwh;
 
   if (period.baseFactor <= 0 || period.hardCapKwh <= 0) {
@@ -40,12 +49,14 @@ export function calculateFederalRebateForPeriod(
       periodLabel: period.label,
       usableKwh,
       eligibleUsableKwh: 0,
+      uncappedExcessKwh: usableKwh,
       weightedKwh: 0,
       stcCount: 0,
       stcPriceAud,
       rebateAud: 0,
       isEligible: false,
       reason: 'Program closed from 1 January 2030.',
+      tierBreakdown: [],
     };
   }
 
@@ -55,22 +66,35 @@ export function calculateFederalRebateForPeriod(
       periodLabel: period.label,
       usableKwh,
       eligibleUsableKwh: 0,
+      uncappedExcessKwh: 0,
       weightedKwh: 0,
       stcCount: 0,
       stcPriceAud,
       rebateAud: 0,
       isEligible: false,
       reason: `Minimum eligible usable capacity is ${minKwh} kWh.`,
+      tierBreakdown: [],
     };
   }
 
   const eligibleUsableKwh = Math.min(usableKwh, period.hardCapKwh);
-  let weightedKwh = 0;
-  for (const tier of period.tiers) {
+  const uncappedExcessKwh = Math.max(0, Number((usableKwh - period.hardCapKwh).toFixed(4)));
+
+  const tierBreakdown = period.tiers.map((tier) => {
     const kwhInTier = Math.max(0, Math.min(eligibleUsableKwh, tier.toKwh) - tier.fromKwh);
-    weightedKwh += kwhInTier * tier.weight;
-  }
-  weightedKwh = Number(weightedKwh.toFixed(6));
+    const weightedKwh = Number((kwhInTier * tier.weight).toFixed(6));
+    return {
+      fromKwh: tier.fromKwh,
+      toKwh: tier.toKwh,
+      weight: tier.weight,
+      kwhInTier: Number(kwhInTier.toFixed(4)),
+      weightedKwh,
+    };
+  });
+
+  const weightedKwh = Number(
+    tierBreakdown.reduce((acc, item) => acc + item.weightedKwh, 0).toFixed(6),
+  );
 
   // CER SRES rules truncate fractional certificates down to whole STCs
   const stcCount = Math.floor(weightedKwh * period.baseFactor + 1e-9);
@@ -81,12 +105,14 @@ export function calculateFederalRebateForPeriod(
     periodLabel: period.label,
     usableKwh,
     eligibleUsableKwh,
+    uncappedExcessKwh,
     weightedKwh,
     stcCount,
     stcPriceAud,
     rebateAud,
     isEligible: true,
     reason: null,
+    tierBreakdown,
   };
 }
 
@@ -100,15 +126,16 @@ export function calculateFederalRebate(
 
 export function compare2027StepDowns(
   usableKwh,
-  stcPriceAud = SCHEDULE.stcConfig.defaultNetPriceAud,
+  stcPriceAudInput = SCHEDULE.stcConfig.defaultNetPriceAud,
 ) {
+  const stcPriceAud = clampStcPrice(stcPriceAudInput);
   const janFeb = calculateFederalRebateForPeriod(usableKwh, getPeriodById('2027_jan_feb'), stcPriceAud);
   const march = calculateFederalRebateForPeriod(usableKwh, getPeriodById('2027_mar'), stcPriceAud);
   const q2 = calculateFederalRebateForPeriod(usableKwh, getPeriodById('2027_q2'), stcPriceAud);
   const q3 = calculateFederalRebateForPeriod(usableKwh, getPeriodById('2027_q3'), stcPriceAud);
 
   return {
-    usableKwh,
+    usableKwh: janFeb.usableKwh,
     stcPriceAud,
     janFeb,
     march,

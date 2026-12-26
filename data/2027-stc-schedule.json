@@ -2,13 +2,53 @@
   "rulesVersion": "2026-12-11-v1",
   "lastUpdated": "2026-12-26",
   "source": "https://www.solarcostiq.com/methodology",
+  "officialReferences": [
+    {
+      "authority": "Department of Climate Change, Energy, the Environment and Water (DCCEEW)",
+      "topic": "Cheaper Home Batteries Program (SRES) 2027 federal reforms (announced 11 December 2026)",
+      "url": "https://www.dcceew.gov.au/energy/programs/cheaper-home-batteries"
+    },
+    {
+      "authority": "Clean Energy Regulator (CER)",
+      "topic": "Small-scale Renewable Energy Scheme (SRES) & Small-scale Technology Certificates (STCs)",
+      "url": "https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme"
+    },
+    {
+      "authority": "WA Government / Plenti",
+      "topic": "WA Residential Battery Scheme (Synergy & Horizon Power)",
+      "url": "https://www.wa.gov.au/organisation/energy-policy-wa/wa-residential-battery-scheme"
+    }
+  ],
   "disclaimer": "General informational reference modelled on the 11 December 2026 Cheaper Home Batteries Program announcement (subject to final regulations). Verify final STC eligibility with a CEC/SAA-accredited installer.",
   "stcConfig": {
     "defaultNetPriceAud": 38,
+    "minPriceAud": 35,
+    "maxPriceAud": 40,
     "clearingHouseCapAud": 40,
     "typicalFairPassThroughRangeAud": [36, 38.5],
     "minEligibleUsableKwh": 5.0
   },
+  "waStateOverlay": {
+    "schemeName": "WA Residential Battery Scheme",
+    "stackableWithFederalStc": true,
+    "vppEnrolmentRequired": true,
+    "synergyMaxRebateAud": 1300,
+    "horizonPowerMaxRebateAud": 3800,
+    "zeroInterestLoanMaxAud": 10000,
+    "notes": "Unlike eastern states where federal STCs only require VPP-capable hardware, WA state rebates require enrolling with an approved Synergy or Horizon Power Virtual Power Plant (VPP)."
+  },
+  "referenceBatteries": [
+    { "id": "alphaess-g3-b5", "brand": "AlphaESS", "model": "SMILE-G3-B5", "usableKwh": 10.1, "nominalKwh": 10.1, "architecture": "hybrid_all_in_one" },
+    { "id": "sungrow-sbr128", "brand": "Sungrow", "model": "SBR128", "usableKwh": 12.8, "nominalKwh": 12.8, "architecture": "dc_coupled" },
+    { "id": "powerwall-3", "brand": "Tesla", "model": "Powerwall 3", "usableKwh": 13.5, "nominalKwh": 13.5, "architecture": "hybrid_all_in_one" },
+    { "id": "enphase-iq-5p-3", "brand": "Enphase", "model": "IQ Battery 5P (3-unit stack)", "usableKwh": 15.0, "nominalKwh": 15.0, "architecture": "ac_coupled" },
+    { "id": "sigenergy-16", "brand": "Sigenergy", "model": "SigenStor 16 (2-module)", "usableKwh": 16.0, "nominalKwh": 16.12, "architecture": "hybrid_all_in_one" },
+    { "id": "byd-hvm-166", "brand": "BYD", "model": "Battery-Box Premium HVM 16.6", "usableKwh": 16.6, "nominalKwh": 16.6, "architecture": "dc_coupled" },
+    { "id": "sungrow-sbh200", "brand": "Sungrow", "model": "SBH200", "usableKwh": 20.0, "nominalKwh": 20.0, "architecture": "dc_coupled" },
+    { "id": "foxess-eq4800-5", "brand": "FoxESS", "model": "EQ4800 (5-module)", "usableKwh": 23.3, "nominalKwh": 23.3, "architecture": "dc_coupled" },
+    { "id": "sigenergy-24", "brand": "Sigenergy", "model": "SigenStor 24 (3-module)", "usableKwh": 24.0, "nominalKwh": 24.18, "architecture": "hybrid_all_in_one" },
+    { "id": "sungrow-sbh250", "brand": "Sungrow", "model": "SBH250 (25 kWh cap max)", "usableKwh": 25.0, "nominalKwh": 25.0, "architecture": "dc_coupled" }
+  ],
   "periods": [
     {
       "id": "2026_dec",

@@ -1,17 +1,37 @@
 # Australia 2027 Home Battery Rebate Rules (Cheaper Home Batteries Program / SRES)
 
-Open, machine-readable JSON dataset (`data/2027-stc-schedule.json`) and zero-dependency ESM reference calculator (`src/calculate.mjs`) for Australia's **2027 Cheaper Home Batteries Program** federal Small-scale Technology Certificate (STC) step-downs (modelled on the 11 December 2026 announcement; subject to final regulations).
+[![CI](https://github.com/Lance-Klx/au-2027-battery-rebate-rules/actions/workflows/ci.yml/badge.svg)](https://github.com/Lance-Klx/au-2027-battery-rebate-rules/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![Rules Version](https://img.shields.io/badge/Rules-2026--12--11--v1-blue.svg)](CHANGELOG.md)
+
+Open, machine-readable dataset (**JSON** + **Excel/Sheets CSV**), TypeScript-typed zero-dependency ESM calculator, and CLI for Australia's **2027 Cheaper Home Batteries Program** federal Small-scale Technology Certificate (STC) step-downs (modelled on the 11 December 2026 federal announcement; subject to final regulations).
 
 Maintained by **[SolarCostIQ](https://www.solarcostiq.com/)** — independent Australian home battery rebate calculator, [Live AU Battery Price Index](https://www.solarcostiq.com/au-battery-price-index), and [methodology documentation](https://www.solarcostiq.com/methodology).
 
 ![Australia 2027 Home Battery Rebate Step-Down Cliff Chart](https://www.solarcostiq.com/images/au-2027-battery-rebate-cliff-chart.png)
 
-## Quick Start (Zero Dependencies, Node 18+)
+## Downloads for Journalists, Bloggers & Analysts
+- **Spreadsheet CSV (5–50 kWh + 10 popular AU models):** [`data/2027-rebate-comparison.csv`](data/2027-rebate-comparison.csv)
+- **Full JSON Rules Schedule (2026–2030 + 8 States + WA Overlay):** [`data/2027-stc-schedule.json`](data/2027-stc-schedule.json)
+- **Free Chart Embed (HTML for WordPress / Blogs):**
+```html
+<figure>
+  <a href="https://www.solarcostiq.com/au-battery-price-index"><img src="https://www.solarcostiq.com/images/au-2027-battery-rebate-cliff-chart.png" alt="Australia 2027 Home Battery Rebate Step-Down Cliff Chart" style="max-width:100%;height:auto;border-radius:8px;" /></a>
+  <figcaption>2027 Australian federal battery STC step-downs at A$38/STC. Source: <a href="https://www.solarcostiq.com/au-battery-price-index">SolarCostIQ Live AU Battery Price Index</a>.</figcaption>
+</figure>
+```
 
+## Quick Start
+
+### 1. CLI (Node 18+, Zero Dependencies)
+```bash
+node src/cli.mjs 24 38
+```
+
+### 2. JavaScript / TypeScript (ESM + `.d.ts` included)
 ```js
 import { compare2027StepDowns, calculateFederalRebate } from './src/calculate.mjs';
 
-// Compare 1 Jan-Feb vs 1 Mar vs 1 Apr (Q2) vs 1 Jul (Q3) 2027 for a 24 kWh battery at A$38/STC
 const result = compare2027StepDowns(24.0, 38);
 console.log({
   janFebAud: result.janFeb.rebateAud,       // 4332 (114 STCs)
@@ -20,12 +40,24 @@ console.log({
   dropFebToAprAud: result.lossJanFebToQ2Aud // 1102
 });
 
-// Check an exact state compliance certificate issue date
-console.log(calculateFederalRebate(13.5, '2027-04-01', 38));
+// Inspect transparent tier-by-tier breakdown on an exact compliance certificate date
+console.log(calculateFederalRebate(30.0, '2027-04-01', 38));
 ```
 
-Run the test suite:
+### 3. Python (Standard Library Only — No `pip install` Needed)
+```python
+import json, math
+from pathlib import Path
 
+schedule = json.loads(Path("data/2027-stc-schedule.json").read_text())
+period = next(p for p in schedule["periods"] if p["id"] == "2027_q2")  # 1 Apr 2027
+usable = min(24.0, period["hardCapKwh"])
+weighted = sum(max(0.0, min(usable, t["toKwh"]) - t["fromKwh"]) * t["weight"] for t in period["tiers"])
+stcs = math.floor(weighted * period["baseFactor"] + 1e-9)
+print(f"24 kWh in Q2 2027: {stcs} STCs = A${stcs * 38:,}")  # 85 STCs = A$3,230
+```
+
+Run tests locally:
 ```bash
 npm test
 ```
@@ -40,6 +72,7 @@ Estimated Rebate    = STC Count * Net STC Price (typically A$36-A$38.50/STC; cle
 
 - **Minimum eligible capacity:** `5.0 kWh` CEC-listed usable capacity (never nominal kWh).
 - **Legal lock-in date:** Eligibility locks strictly on installation commissioning and the issue date of the state electrical compliance certificate (**not** the quote signing or deposit date).
+- **WA state stacking:** Western Australia homeowners can stack the **WA Residential Battery Scheme** (up to **A$1,300 Synergy** / **A$3,800 Horizon Power** + up to A$10,000 zero-interest loan) if enrolling in an approved VPP. Eastern states require VPP-capable hardware only (no mandatory VPP enrolment for federal STCs).
 
 ## 2027 Federal Step-Down Schedule
 
@@ -74,6 +107,11 @@ Estimated Rebate    = STC Count * Net STC Price (typically A$36-A$38.50/STC; cle
 | **ACT** | `CES` | Certificate of Electrical Safety |
 | **NT** | `CoC` | Certificate of Compliance |
 
+## Official Policy References
+- [DCCEEW — Cheaper Home Batteries Program](https://www.dcceew.gov.au/energy/programs/cheaper-home-batteries)
+- [Clean Energy Regulator — Small-scale Renewable Energy Scheme (SRES)](https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme)
+- [WA Government — WA Residential Battery Scheme](https://www.wa.gov.au/organisation/energy-policy-wa/wa-residential-battery-scheme)
+
 ## Interactive Tools & Benchmarks
 - **2027 Rebate Step-Down Calculator:** https://www.solarcostiq.com/
 - **Privacy-First Quote PDF Auditor (Zero Phone Numbers):** https://www.solarcostiq.com/quote-audit
@@ -82,4 +120,4 @@ Estimated Rebate    = STC Count * Net STC Price (typically A$36-A$38.50/STC; cle
 - **Printable 12-Point Quote Checklist:** https://www.solarcostiq.com/solar-battery-quote-checklist-australia
 
 ## License & Disclaimer
-Released under the MIT License. General informational reference only; always verify final STC eligibility with your CEC/SAA-accredited installer.
+Released under the MIT License. General informational reference modelled on the 11 December 2026 announcement (subject to final regulations); always verify final STC eligibility with your CEC/SAA-accredited installer.
