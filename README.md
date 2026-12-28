@@ -1,6 +1,7 @@
 # Australia 2027 Home Battery Rebate Rules (Cheaper Home Batteries Program / SRES)
 
 [![CI](https://github.com/Lance-Klx/au-2027-battery-rebate-rules/actions/workflows/ci.yml/badge.svg)](https://github.com/Lance-Klx/au-2027-battery-rebate-rules/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25723779.svg)](https://doi.org/10.5281/zenodo.25723779)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Rules Version](https://img.shields.io/badge/Rules-2026--12--11--v1-blue.svg)](CHANGELOG.md)
 
@@ -118,6 +119,10 @@ Estimated Rebate    = STC Count * Net STC Price (typically A$36-A$38.50/STC; cle
 - **Live AU Battery Price Index (All 8 States):** https://www.solarcostiq.com/au-battery-price-index
 - **4-Season Battery Sizing & 10-Year Payback Simulator:** https://www.solarcostiq.com/battery-sizing-payback-calculator
 - **Printable 12-Point Quote Checklist:** https://www.solarcostiq.com/solar-battery-quote-checklist-australia
+
+## Permanent Archive & Companion Datasets
+- **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25723779
+- **Kaggle Benchmark Dataset (Usability 10.00):** https://www.kaggle.com/datasets/lancekong/australia-2027-battery-rebate-and-state-benchmarks
 
 ## License & Disclaimer
 Released under the MIT License. General informational reference modelled on the 11 December 2026 announcement (subject to final regulations); always verify final STC eligibility with your CEC/SAA-accredited installer.

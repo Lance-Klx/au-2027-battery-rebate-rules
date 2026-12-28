@@ -8,6 +8,7 @@ authors:
     affiliation: "SolarCostIQ"
 repository-code: "https://github.com/Lance-Klx/au-2027-battery-rebate-rules"
 url: "https://www.solarcostiq.com/methodology"
+doi: "10.5281/zenodo.25723779"
 license: MIT
 version: "1.0.1"
 date-released: "2026-12-29"
