@@ -1,6 +1,6 @@
 {
   "name": "au-2027-battery-rebate-rules",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open, deterministic dataset (JSON + CSV) and zero-dependency ESM/CLI reference calculator for Australia's 2027 Cheaper Home Batteries Program (SRES) STC step-downs and 8-state compliance certificates.",
   "type": "module",
   "main": "./src/calculate.mjs",

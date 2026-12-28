@@ -1,0 +1,43 @@
+{
+  "title": "Australia 2027 Home Battery Rebate Rules (CER SRES STC Step-Downs & 8-State Lock-In Reference)",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Kong, Lance",
+      "affiliation": "SolarCostIQ"
+    }
+  ],
+  "description": "<p>Open, machine-readable dataset (JSON and Excel/Sheets CSV), zero-dependency ESM/CLI reference calculator, and test suite for Australia's 2027 Cheaper Home Batteries Program (SRES) Small-scale Technology Certificate (STC) step-downs and all 8 Australian state electrical compliance certificate lock-in rules (modelled on the 11 December 2026 federal announcement; subject to final regulations).</p><p>Includes exact Clean Energy Regulator whole-STC calculations across 1 Jan–28 Feb 2027, 1 Mar 2027 (&gt;14–28 kWh tier halving from 60% to 30%), 1 Apr 2027 Q2 (5.0 base factor + 25 kWh hard cap), 1 Jul 2027 Q3 (4.4 base factor), and indicative quarterly taper through 31 Dec 2029, plus Western Australia Residential Battery Scheme Synergy/Horizon Power overlays and 10 CEC-listed reference battery capacities.</p><ul><li>Interactive 2027 AU Battery Rebate Calculator: <a href=\"https://www.solarcostiq.com\">https://www.solarcostiq.com</a></li><li>Live Australian Home Battery Price Index: <a href=\"https://www.solarcostiq.com/au-battery-price-index\">https://www.solarcostiq.com/au-battery-price-index</a></li><li>Methodology &amp; Official Policy References: <a href=\"https://www.solarcostiq.com/methodology\">https://www.solarcostiq.com/methodology</a></li><li>Companion Kaggle Dataset (Usability 10.00): <a href=\"https://www.kaggle.com/datasets/lancekong/australia-2027-battery-rebate-and-state-benchmarks\">https://www.kaggle.com/datasets/lancekong/australia-2027-battery-rebate-and-state-benchmarks</a></li></ul>",
+  "keywords": [
+    "Australia",
+    "Solar Battery Rebate",
+    "Cheaper Home Batteries Program",
+    "SRES",
+    "STC",
+    "Clean Energy Regulator",
+    "2027",
+    "Renewable Energy Policy",
+    "SolarCostIQ"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://www.solarcostiq.com",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://www.solarcostiq.com/au-battery-price-index",
+      "relation": "isReferencedBy"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://www.kaggle.com/datasets/lancekong/australia-2027-battery-rebate-and-state-benchmarks",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ],
+  "language": "eng"
+}
