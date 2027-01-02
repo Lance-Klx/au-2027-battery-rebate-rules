@@ -1,6 +1,7 @@
 # Australia 2027 Home Battery Rebate Rules (Cheaper Home Batteries Program / SRES)
 
 [![CI](https://github.com/Lance-Klx/au-2027-battery-rebate-rules/actions/workflows/ci.yml/badge.svg)](https://github.com/Lance-Klx/au-2027-battery-rebate-rules/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/au-2027-battery-rebate-rules.svg)](https://www.npmjs.com/package/au-2027-battery-rebate-rules)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25723779.svg)](https://doi.org/10.5281/zenodo.25723779)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Rules Version](https://img.shields.io/badge/Rules-2026--12--11--v1-blue.svg)](CHANGELOG.md)
@@ -26,12 +27,15 @@ Maintained by **[SolarCostIQ](https://www.solarcostiq.com/)** — independent Au
 
 ### 1. CLI (Node 18+, Zero Dependencies)
 ```bash
-node src/cli.mjs 24 38
+npx au-2027-battery-rebate-rules 24 38
 ```
 
 ### 2. JavaScript / TypeScript (ESM + `.d.ts` included)
+```bash
+npm install au-2027-battery-rebate-rules
+```
 ```js
-import { compare2027StepDowns, calculateFederalRebate } from './src/calculate.mjs';
+import { compare2027StepDowns, calculateFederalRebate } from 'au-2027-battery-rebate-rules';
 
 const result = compare2027StepDowns(24.0, 38);
 console.log({

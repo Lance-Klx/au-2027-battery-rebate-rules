@@ -3,8 +3,8 @@ import { SCHEDULE, compare2027StepDowns } from './calculate.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: node src/cli.mjs [usableKwh=24] [stcPriceAud=38]');
-  console.log('Example: node src/cli.mjs 24 38');
+  console.log('Usage: npx au-2027-battery-rebate-rules [usableKwh=24] [stcPriceAud=38]');
+  console.log('Example: npx au-2027-battery-rebate-rules 24 38');
   process.exit(0);
 }
 

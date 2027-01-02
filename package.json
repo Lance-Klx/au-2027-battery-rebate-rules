@@ -6,7 +6,19 @@
   "main": "./src/calculate.mjs",
   "types": "./src/calculate.d.ts",
   "bin": {
+    "au-2027-battery-rebate-rules": "./src/cli.mjs",
     "au-battery-rebate": "./src/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CITATION.cff"
+  ],
+  "engines": {
+    "node": ">=18"
   },
   "exports": {
     ".": {
@@ -30,7 +42,11 @@
     "rebate-calculator",
     "open-data"
   ],
+  "author": "Lance Kong <hello@solarcostiq.com> (https://www.solarcostiq.com)",
   "homepage": "https://www.solarcostiq.com",
+  "bugs": {
+    "url": "https://github.com/Lance-Klx/au-2027-battery-rebate-rules/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Lance-Klx/au-2027-battery-rebate-rules.git"
